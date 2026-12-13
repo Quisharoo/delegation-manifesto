@@ -46,6 +46,35 @@ a week later i pointed the principles at the agents themselves: linked each sess
 - a review while writing this found load rounding written twice in node, beside the engine's own. one owner is a direction, not a state you reach once.
 - the model still judges things code can't check: whether a sentence asks to add an exercise or only mentions it, or which workout "leg day" means. each is shown to the athlete before anything changes.
 
+## what the evidence supports
+
+| claim | evidence so far |
+| --- | --- |
+| separating ui-free logic makes verification faster | measured on the same logger decision |
+| duplicate decision owners cause drift | observed in the training engines and exercise catalog |
+| obsolete code can be removed without changing intended behaviour | reported cleanup; ongoing regression coverage still matters |
+| reducing agent-facing prose improves agent performance | hypothesis; blind comparison not yet run |
+| structural improvements reduce the cost of later changes | preliminary session evidence; needs matched before/after tasks |
+| the same approach scales to enterprise teams | not tested in this case study |
+
+the logger verification loop, on a warm machine:
+
+```mermaid
+xychart-beta
+    title "time to a test verdict (seconds)"
+    x-axis ["app", "shared package"]
+    y-axis "seconds" 0 --> 40
+    bar [34.23, 3.10]
+```
+
+that's about 11x faster for this decision, not a measure of whole-app correctness or overall delivery speed.
+
+## the next experiment
+
+take a real task that was difficult before a structural fix. run it against the before and after revisions in fresh sessions, with the same task, independent acceptance checks and several repetitions. include a less capable model. record correctness, time, cost and human interventions, including failed attempts. keep the acceptance checks fixed across revisions.
+
+if the weaker model can now do the job reliably, without weakening verification, that's evidence we've reduced the intelligence required for the change. if not, investigate what friction remains. this experiment has not yet been run.
+
 ## what i took from it
 
 when code is cheap, the expensive thing is not knowing which copy is right. most of the week was deleting second owners, not writing new code.
