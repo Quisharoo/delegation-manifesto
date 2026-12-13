@@ -4,75 +4,84 @@ my job is to shape systems so that any engineer (me, a colleague, an agent with 
 
 ## 1. understand the use, not the request
 
-understand what someone is trying to achieve before deciding what to build. give engineers the context and authority to solve the actual problem.
+understand what someone is trying to achieve before deciding what to build.
 
+- **notice:** the spec describes a solution, not a need. the work shipped and nobody can say who it helped.
 - **enforce it by:** judgement. write the need down before the solution, where the work is tracked.
 - **example:** the request was a video renderer for exercise demos. the need was demos that look polished and scale to hundreds of exercises, which a renderer doesn't give you.
-- **wrong if:** people usually already know what they need, and asking why mostly slows them down.
+- **revisit if:** asking why delays more work than it redirects. **instead:** build what's asked and measure whether it gets used.
 
 ## 2. every decision has one owner
 
-each decision has one place where you'd change your mind. explanations come from the same rule, not a separate interpretation of it.
+each decision has one place where you'd change your mind. explanations come from the same rule.
 
-- **enforce it by:** making a second owner impossible (types, one api that answers the question) or pointless (copies generated from the owner, with a check that fails when they're stale).
+- **notice:** the same type, constant or list in two places. a fix shipped twice. an explanation that disagrees with the value it explains.
+- **enforce it by:** making a second owner impossible (types, one api) or pointless (copies generated from the owner, with a check that fails when they're stale). write explanations from the rule's own data.
 - **example:** exercise animations kept their own list of muscles beside the catalog's. the deadlift lit up the quads while the catalog said hamstrings.
-- **wrong if:** separate copies rarely drift in practice, or the owner becomes a queue every change waits behind.
+- **revisit if:** changes wait on the owner more often than copies drift. **instead:** let copies diverge on purpose, with a test that they agree where it matters.
 
 ## 3. judgement interprets; code decides
 
-use intelligence where meaning is ambiguous. once the meaning is agreed, enforce it deterministically. don't keep spending intelligence on a problem that's already solved.
+use intelligence where meaning is ambiguous. once it's agreed, decide deterministically.
 
-- **enforce it by:** recording each judgement once, as data the code reads. let the model choose from typed options rather than write values.
-- **example:** whether a variant like a paused squat moves the same way as a squat is decided once, in exercise identity. after that, code picks its animation.
-- **wrong if:** the rules keep needing exceptions that judgement would have handled.
+- **notice:** keyword or regex matching decides what someone meant. a model writes a number code could compute. the same judgement is made on every request.
+- **enforce it by:** recording each judgement once, as data the code reads. the model chooses from typed options; code computes the values.
+- **example:** whether a paused squat moves like a squat is decided once, in exercise identity. code picks its animation from that.
+- **revisit if:** the rules keep needing exceptions that judgement would have handled. **instead:** keep judgement in the loop, record each call and its outcome, and turn the recurring ones into rules.
 
 ## 4. make correctness cheap
 
-measure the time from edit to reliable verdict. move decisions to where they can be tested in seconds. keep the tests that prove the components work together.
+measure the time from edit to reliable verdict, and keep the tests that prove the parts work together.
 
-- **enforce it by:** keeping logic with no ui in the package whose tests run in seconds, with a check that sends ui-free code there.
-- **example:** the same logger decision took 34 seconds to verify in the app and 3 seconds in the shared package.
-- **wrong if:** the fast tests pass while the system breaks.
+- **notice:** a logic change with no ui needs the app built and launched to verify. tests fail on one device and pass on another.
+- **enforce it by:** keeping ui-free logic in the package whose tests run in seconds. refuse to run on the wrong device, or fail naming the right one.
+- **example:** the same logger decision took 34 seconds to verify in the app and 3 in the shared package.
+- **revisit if:** most bugs live where components meet, so fast verdicts on the pieces buy false confidence. **instead:** make the integration loop fast.
 
 ## 5. make it effortless for an agent to use
 
-the next user is usually an agent with no memory and nobody watching. prefer a check over an instruction, an error that names the fix over one that just says no, and a missing value that fails over a prompt that waits. keep the reason next to the thing it protects. a person should still be able to read it; they just aren't the first reader any more.
+the next user is usually an agent with no memory and nobody watching. prefer a check to an instruction, and an error that names the fix to one that says no. keep reasoning in prose; put descriptions in code, or generate them from it.
 
-- **enforce it by:** failure messages that name the principle and the fix. agents read errors and skim docs.
-- **example:** "screen did not settle" says no. naming the view that kept changing, and how to make it still, says what to do.
-- **wrong if:** most check failures are false alarms, or people can no longer follow what the tools are doing.
+- **notice:** a failure says "assertion failed" and the agent searches a long log. a rule in prose keeps being broken. a doc names code that's gone, or lists files and counts.
+- **enforce it by:** failure messages that name the fix. a check that every name a doc mentions still exists. deleting prose once a test enforces the rule.
+- **example:** in one repo, about 40% of the agent docs could go. decision records were wrong on 0 of 29 claims; pages describing the code were wrong on 11 of 26.
+- **revisit if:** agents reliably follow the prose, and it stays accurate without upkeep. **instead:** keep it, and test it blind against less of it.
 
 ## 6. verify outcomes, not intentions
 
-"saved" is reported by the thing that saved it. verify what actually happened, not what was requested or attempted.
+"saved" is reported by the thing that saved it, not the thing that asked.
 
-- **enforce it by:** taking confirmation from the system that did the work: the fetched main branch, the build that was uploaded, a measurement.
-- **example:** a 3d squat looked right on screen. measuring the mesh showed the bar sat inside the back for the whole rep, so 3d was ruled out for now.
-- **wrong if:** the confirmations never disagree with what was requested.
+- **notice:** "done" comes from whoever did the work. "merged" is claimed without fetching main.
+- **enforce it by:** taking confirmation from the system: the fetched main branch, the uploaded build, a measurement.
+- **example:** a 3d squat looked right on screen. measuring the mesh showed the bar inside the back for the whole rep.
+- **revisit if:** confirmations almost never disagree, and getting them costs more than the occasional miss. **instead:** spot-check a sample.
 
 ## 7. turn failures into tests
 
-reproduce the conditions and order of events that caused a failure. don't rely on it happening again by chance.
+reproduce the conditions that caused a failure; don't wait for it to happen again.
 
-- **enforce it by:** fixing every miss with the check that would have caught it. a flaky test is a bug, not a rerun.
+- **notice:** a bug fixed twice. a flaky test retried. main already red before your change.
+- **enforce it by:** fixing every miss with the check that would have caught it. every scheduled check has an owner who is alerted.
 - **example:** a barbell passing through the body became a contact test sampled at 161 points through the rep.
-- **wrong if:** building the reproduction regularly takes longer than the fix, and those kinds of bug don't come back.
+- **revisit if:** the reproduction takes longer than the fix, and those bugs don't come back. **instead:** record the failure, and write the test the second time.
 
 ## 8. reduce the cost of the next change
 
-remove the slow dependency before speeding up the fast part. every addition should say what it removes, replaces or justifies keeping.
+every addition says what it removes, replaces or justifies keeping.
 
-- **enforce it by:** deleting the old path in the same change as the new one, and generating what would otherwise be maintained by hand.
-- **example:** replacing hotlinked exercise photos also deletes the image prefetcher, the photo-flip code and their tests.
-- **wrong if:** you're making changes cheap in places nobody changes.
+- **notice:** one change costs far more than similar ones. the old path stays beside the new one.
+- **enforce it by:** deleting the old path in the same change. generating what would be maintained by hand. when a change is expensive, read the session, find the friction and fix it in the code; never set a budget.
+- **example:** replacing hotlinked exercise photos also deleted the image prefetcher, the photo-flip code and their tests.
+- **revisit if:** the code is meant to be thrown away, and learning fast matters more than changing cheaply. **instead:** build the spike fast, then delete it.
 
 ## 9. protect human attention
 
-put decisions first and link the evidence. reserve human judgement for decisions only a person can make.
+decisions first, evidence linked. people decide only what only a person can.
 
-- **enforce it by:** judgement. report each outcome unprompted, decision first, in a few lines.
-- **example:** nobody should have to ask "how's it going?" to learn that something merged.
-- **wrong if:** mistakes reach users that a person reading the change would have caught.
+- **notice:** you ask "how's it going?" to learn something merged. an agent polls other agents for hours inside a huge context.
+- **enforce it by:** reporting each outcome unprompted, decision first. workers announce when they're done; each slice gets a fresh session.
+- **example:** the most expensive agent sessions i measured made no edits; about half their calls were polling.
+- **revisit if:** mistakes reach users that a person reading the change would have caught. **instead:** put a person back on that kind of change, and record what they catch.
 
 ## enforcing them
 
@@ -82,26 +91,31 @@ use the strongest mechanism that fits, and delete the weaker ones it replaces:
 2. **generate it:** copies come from the owner; a check fails when they're stale.
 3. **test behaviour,** with a failure that names the fix.
 4. **review,** for judgement calls only.
-5. **prose,** last, and deleted once something stronger covers it.
+5. **prose,** for reasoning only, deleted once something stronger covers it.
 
 if a check needs a regex over source code, the design is wrong, not the check. when a breach slips through, its fix adds the check that would have caught it.
 
 ## using them in a repo
 
-add this to the repo's agent instructions (AGENTS.md, CLAUDE.md or similar):
+add this to the repo's agent instructions:
 
 ```md
-Engineering principles: [how i engineer](https://github.com/Quisharoo/how-i-engineer).
+Engineering principles: [engineering manifesto](https://github.com/Quisharoo/engineering-manifesto).
 Enforce them with the strongest mechanism that fits (types, generated copies, behaviour tests), never a regex over source.
 When a breach slips through, the fix adds the check that would have caught it, and that check's failure names the principle and the fix.
 ```
 
-and to the code review guidelines: a new second owner of an existing decision is a blocking finding.
+and to review guidelines: a new second owner of an existing decision is a blocking finding.
 
 ## tensions i haven't resolved
 
-- **deletion vs verification.** how do we know whether a regression test that looks redundant is still protecting us?
-- **agent autonomy.** what evidence should an agent produce before it can merge and ship without me?
-- resolved: **one owner vs offline use.** share the implementation in one package wherever the platforms allow it. where they don't, share the definition and generate the rest from it.
+- **deletion vs verification.** how do we know a regression test that looks redundant isn't still protecting us?
+- **agent autonomy.** what evidence should an agent produce before it ships without me?
+- **measuring without targeting.** agent cost per change finds friction. as a budget, it teaches agents to skip verification.
+- resolved: **one owner vs offline use.** share the implementation where platforms allow it; elsewhere share the definition and generate the rest.
 
-these are working beliefs, not laws. they should change when the evidence says so.
+## history
+
+- 2026-12: "revisit if … instead" replaced "wrong if", which mostly described a principle done badly. added "notice". principle 5 now separates reasoning from descriptions, after an [audit of agent docs](incremnt.md#what-the-session-logs-showed).
+
+these are working beliefs, not laws. they change when the evidence does.

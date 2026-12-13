@@ -30,6 +30,16 @@ the number that ended it: i ran 60 journeys with synthetic athletes the builders
 
 **reduce the cost of the next change.** one cleanup removed 34,646 lines and 173 files of dead code, unused dependencies and retired flags, with no change in behaviour. ci workflows that duplicated each other were merged. the payoff came a day after the engine decision: running plans arrived as a new set of named rules in the same engine (base, build, peak, taper; weekly distance up by at most 10%), not as a third generator.
 
+## what the session logs showed
+
+a week later i pointed the principles at the agents themselves: linked each session log to the merged changes it produced, and read the outliers. the [prompts](prompts.md) are reusable.
+
+- **the cost was context, not code.** the most expensive sessions had grown huge and re-read everything on every turn. one coordinated other agents for a day and a half, made no edits, and spent about half its calls polling. one "expensive" change wasn't: most of its session was unrelated work after the change shipped, so cost has to be measured between events, not per session.
+- **the friction that was real:** test waits that failed without naming the missing element, so each failure meant searching a 22,000-line log. simulator tests that failed by the dozen on the wrong device without saying so. main already red, repaired inside unrelated changes. a type with two owners.
+- **the productive sessions were set up before they started:** a measured baseline, a [brief](briefs.md) citing a decision already made, a fresh context per slice, a check loop measured in seconds. one measured production latency before touching code, found "10x faster everywhere" wasn't achievable, and turned it into three specific gaps.
+- **two fifths of the agent docs could go.** of 476 kb, about 40% restated the code, repeated a rule a test already enforced, or was wrong. decision records, which hold reasoning, were wrong on 0 of 29 claims. pages describing the code were wrong on 11 of 26, and agents had read one of them in over a hundred sessions.
+- **the author breaks them too.** the agent instructions say "never a regex over source"; the tests guarding them are regexes over source. the first draft of this manifesto kept symptoms, prompts and findings each in two places.
+
 ## what isn't done
 
 - the node generator still exists. it goes once the coach calls the shared engine, and until then a fix to a training value in node needs the matching fix in swift, or a test proving they agree.
