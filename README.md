@@ -26,7 +26,7 @@ ask a coding agent, at the root of a repo:
 
 > How can we make local development 10 times faster? We want it so quick and so cheap to build with this project.
 
-when it answers, ask: *"is this more process, or smart engineering?"* on one repo, that pair produced nine changes in a day and got compiler feedback down to seconds. more [prompts](prompts.md).
+when it answers, ask: *"is this more process, or smart engineering?"* on one repo, that pair got compiler feedback on app edits down to seconds, and logic tests running without a simulator. more [prompts](prompts.md).
 
 ## more
 
