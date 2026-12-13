@@ -48,6 +48,10 @@ put decisions first and link the evidence. reserve human judgement for decisions
 
 these are working beliefs, not laws. they should change when the evidence says so.
 
+## in practice
+
+[incremnt](incremnt.md): how these principles rearchitected a training app in one week.
+
 ## license
 
 CC BY 4.0, see [LICENSE](LICENSE).
