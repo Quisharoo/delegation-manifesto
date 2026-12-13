@@ -55,7 +55,7 @@ the ones that changed the most in a week. they're short, ambitious and conversat
 
 then: *"is this more process, or smart engineering?"* and *"yes, without adding more process or unnecessary over-engineering."* principles 4, 8.
 
-found: nine changes in a day. logic moved out of the app so its tests run without launching a simulator, compiler feedback on app edits came down to seconds, and an unreachable code path was deleted on the way.
+found: compiler feedback on app edits came down to seconds, and logic moved out of the app so its tests run without launching a simulator. an unreachable code path was deleted on the way.
 
 ### 10x faster to use
 
