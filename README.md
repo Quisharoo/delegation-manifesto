@@ -20,9 +20,9 @@ use intelligence where meaning is ambiguous. once the meaning is agreed, enforce
 measure the time from edit to reliable verdict. move decisions to where they can be tested in seconds. keep the tests that prove the components work together.
 *wrong if:* the fast tests pass while the system breaks.
 
-**5. encode knowledge, don't rely on memory**
-prefer a check over an instruction. keep the reason next to the thing it protects. correctness shouldn't depend on who's making the change.
-*wrong if:* most check failures are false alarms rather than real mistakes.
+**5. make it effortless for an agent to use**
+the next user is usually an agent with no memory and nobody watching. prefer a check over an instruction, an error that names the fix over one that just says no, and a missing value that fails over a prompt that waits. keep the reason next to the thing it protects. a person should still be able to read it; they just aren't the first reader any more.
+*wrong if:* most check failures are false alarms, or people can no longer follow what the tools are doing.
 
 **6. verify outcomes, not intentions**
 "saved" is reported by the thing that saved it. verify what actually happened, not what was requested or attempted.
