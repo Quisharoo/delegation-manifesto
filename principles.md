@@ -38,13 +38,13 @@ measure the time from edit to reliable verdict, and keep the tests that prove th
 - **example:** the same logger decision took 34 seconds to verify in the app and 3 in the shared package.
 - **revisit if:** most bugs live where components meet, so fast verdicts on the pieces buy false confidence. **instead:** make the integration loop fast.
 
-## 5. make correctness independent of the author
+## 5. make it effortless for an agent to use
 
-the next person making a change might be a principal engineer, a new colleague or an agent with no memory and nobody watching. make the right change easy and the wrong change difficult. prefer a check to an instruction, and an error that names the fix to one that says no. keep reasoning in prose; put descriptions in code, or generate them from it. use ai to remove the friction rather than repeatedly explaining how to work around it.
+the next user is usually an agent with no memory and nobody watching. make the right change easy and the wrong one hard. prefer a check to an instruction, and an error that names the fix to one that says no. keep reasoning in prose; put descriptions in code, or generate them from it.
 
 - **notice:** a failure says "assertion failed" and the agent searches a long log. a rule in prose keeps being broken. a doc names code that's gone, or lists files and counts.
 - **enforce it by:** failure messages that name the fix. a check that every name a doc mentions still exists. deleting prose once a test enforces the rule.
-- **example:** in one repo, about 40% of the agent docs were candidates for removal; a blind test of the reduced instructions is still outstanding. decision records were wrong on 0 of 29 claims; pages describing the code were wrong on 11 of 26.
+- **example:** in one repo, about 40% of the agent docs were flagged for removal ([not yet blind-tested](incremnt.md#what-the-evidence-supports)). decision records were wrong on 0 of 29 claims; pages describing the code were wrong on 11 of 26.
 - **revisit if:** agents reliably follow the prose, and it stays accurate without upkeep. **instead:** keep it, and test it blind against less of it.
 
 ## 6. verify outcomes, not intentions
@@ -116,8 +116,6 @@ and to review guidelines: a new second owner of an existing decision is a blocki
 
 ## history
 
-- 2026-12: made the economics of enforcing existing principles explicit, and reframed principle 5 around the author-independent cost of correctness.
-
-- 2026-12: "revisit if … instead" replaced "wrong if", which mostly described a principle done badly. added "notice". principle 5 now separates reasoning from descriptions, after an [audit of agent docs](incremnt.md#what-the-session-logs-showed).
+- 2026-12: "revisit if … instead" replaced "wrong if", which mostly described a principle done badly. added "notice". principle 5 now separates reasoning from descriptions, after an [audit of agent docs](incremnt.md#what-the-session-logs-showed). the readme states the thesis: ai changes the cost of enforcing these, not the principles.
 
 these are working beliefs, not laws. they change when the evidence does.

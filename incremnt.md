@@ -57,23 +57,11 @@ a week later i pointed the principles at the agents themselves: linked each sess
 | structural improvements reduce the cost of later changes | preliminary session evidence; needs matched before/after tasks |
 | the same approach scales to enterprise teams | not tested in this case study |
 
-the logger verification loop, on a warm machine:
-
-```mermaid
-xychart-beta
-    title "time to a test verdict (seconds)"
-    x-axis ["app", "shared package"]
-    y-axis "seconds" 0 --> 40
-    bar [34.23, 3.10]
-```
-
-that's about 11x faster for this decision, not a measure of whole-app correctness or overall delivery speed.
+the logger's 11x faster verdict is for one decision, not whole-app correctness or delivery speed.
 
 ## the next experiment
 
-take a real task that was difficult before a structural fix. run it against the before and after revisions in fresh sessions, with the same task, independent acceptance checks and several repetitions. include a less capable model. record correctness, time, cost and human interventions, including failed attempts. keep the acceptance checks fixed across revisions.
-
-if the weaker model can now do the job reliably, without weakening verification, that's evidence we've reduced the intelligence required for the change. if not, investigate what friction remains. this experiment has not yet been run.
+rerun a task that was hard before a structural fix against the before and after revisions: fresh sessions, the same fixed acceptance checks, several repetitions, including a less capable model. record correctness, time, cost and human interventions. if the weaker model now does it reliably, the change needs less intelligence than it did. not yet run.
 
 ## what i took from it
 
