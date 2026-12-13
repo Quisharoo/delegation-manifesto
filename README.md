@@ -20,21 +20,7 @@ that is, while there is value in the items on the right, i value the items on th
 
 ## try it on your repo
 
-paste one of these into a coding agent at the root of your repo. each one is read-only and ends in a ranked list you can act on.
-
-```text
-Find decisions that live in more than one place: duplicated types, constants,
-rules, lists or explanations that could disagree. For each, show both locations,
-whether they already disagree, and which one should own it. Rank by how often
-both copies changed in the last 90 days. Read-only.
-```
-
-```text
-Find checks, tests and scripts whose failures don't say what to do: bare
-assertions, "failed", exit codes with no message, errors that only point to a
-log. Rank by how often they failed recently. For the top 5, write the failure
-message that would have named the fix. Read-only.
-```
+paste this into a coding agent at the root of a repo:
 
 ```text
 Audit every file of agent-facing text (AGENTS.md, rules, skills, docs written
@@ -44,15 +30,14 @@ Verify a sample of concrete claims against the code. Report bytes per bucket.
 Read-only.
 ```
 
-the third one, run on a real repo, found 40% of the agent docs could go. more in [prompts](prompts.md).
+on one repo it found 40% of the agent docs could go. more [prompts](prompts.md).
 
 ## more
 
-- [principles](principles.md): each one with how to notice it's broken, how to enforce it, an example, and when to revisit it.
-- [prompts](prompts.md): prompts that find where a codebase hurts, mine and other people's, with what they found.
-- [playbook](playbook.md): what you notice, which principle it breaks, and the strongest fix.
+- [principles](principles.md): how to notice each one is broken, enforce it, and when to revisit it.
+- [prompts](prompts.md): prompts that find where a codebase hurts.
 - [briefs](briefs.md): how to hand the fix to an agent.
-- [incremnt](incremnt.md): how these principles rearchitected a training app in one week.
+- [incremnt](incremnt.md): the evidence, from one app.
 
 ## license
 
