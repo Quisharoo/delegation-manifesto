@@ -71,6 +71,8 @@ a week later i pointed the principles at the agents themselves: linked each sess
 | obsolete code can be removed without changing intended behaviour | reported cleanup; ongoing regression coverage still matters |
 | reducing agent-facing prose improves agent performance | hypothesis; blind comparison not yet run |
 | structural improvements reduce the cost of later changes | preliminary session evidence; needs matched before/after tasks |
+| blind rounds are independent verification | partly: testers and graders were fresh agents, judged against a bar i set; independent of the builders, not of models |
+| the simplification is sustained, not a one-off cleanup | not yet measured; needs complexity tracked over months |
 | the same approach scales to enterprise teams | not tested in this case study |
 
 the logger's 11x faster verdict is for one decision, not whole-app correctness or delivery speed.

@@ -25,7 +25,7 @@ each decision has one place where you'd change your mind. explanations come from
 use intelligence where meaning is ambiguous. once it's agreed, decide deterministically.
 
 - **notice:** keyword or regex matching decides what someone meant. a model writes a number code could compute. the same judgement is made on every request.
-- **enforce it by:** recording each judgement once, as data the code reads. the model chooses from typed options; code computes the values.
+- **enforce it by:** recording each judgement once, as data the code reads. the model chooses from typed options; code computes the values. deterministic isn't correct: test the rules themselves against outcomes judged by someone who didn't write them.
 - **example:** whether a paused squat moves like a squat is decided once, in exercise identity. code picks its animation from that.
 - **revisit if:** the rules keep needing exceptions that judgement would have handled. **instead:** keep judgement in the loop, record each call and its outcome, and turn the recurring ones into rules.
 
@@ -111,6 +111,7 @@ and to review guidelines: a new second owner of an existing decision is a blocki
 
 - **deletion vs verification.** how do we know a regression test that looks redundant isn't still protecting us?
 - **agent autonomy.** what evidence should an agent produce before it ships without me?
+- **delegation vs understanding.** review spreads knowledge as well as catching mistakes. if people only make the decisions reserved for them, how do they keep the understanding those decisions need?
 - **measuring without targeting.** agent cost per change finds friction. as a budget, it teaches agents to skip verification.
 - resolved: **one owner vs offline use.** share the implementation where platforms allow it; elsewhere share the definition and generate the rest.
 
