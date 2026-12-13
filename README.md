@@ -2,7 +2,7 @@
 
 code is cheap now. being right isn't.
 
-none of these principles are new. what's changed is the cost of enforcing them: use agents to make the codebase less difficult, not to navigate it. use intelligence to reduce the intelligence the next change requires.
+none of these principles are new. the work to follow them has always competed with shipping features; what's changed is its cost: use agents to make the codebase less difficult, not to navigate it. use intelligence to reduce the intelligence the next change requires.
 
 **the need** over the request ([1](principles.md#1-understand-the-use-not-the-request))
 
