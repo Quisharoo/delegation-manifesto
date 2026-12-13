@@ -2,9 +2,7 @@
 
 code is cheap now. being right isn't.
 
-none of these principles are new. we've always known how to make software easier to change, but the work to do so competes with shipping features.
-
-what's changed is the cost of enforcing them: use agents to make the codebase less difficult, not just to navigate it. use intelligence to reduce the intelligence the next change requires.
+none of these principles are new. what's changed is the cost of enforcing them: use agents to make the codebase less difficult, not to navigate it. use intelligence to reduce the intelligence the next change requires.
 
 **the need** over the request ([1](principles.md#1-understand-the-use-not-the-request))
 
@@ -12,7 +10,7 @@ what's changed is the cost of enforcing them: use agents to make the codebase le
 
 **decided once** over judged every time ([3](principles.md#3-judgement-interprets-code-decides))
 
-**checks** over instructions ([5](principles.md#5-make-correctness-independent-of-the-author), [7](principles.md#7-turn-failures-into-tests))
+**checks** over instructions ([5](principles.md#5-make-it-effortless-for-an-agent-to-use), [7](principles.md#7-turn-failures-into-tests))
 
 **measured outcomes** over reported intentions ([4](principles.md#4-make-correctness-cheap), [6](principles.md#6-verify-outcomes-not-intentions))
 
