@@ -61,7 +61,9 @@ the logger's 11x faster verdict is for one decision, not whole-app correctness o
 
 ## the next experiment
 
-rerun a task that was hard before a structural fix against the before and after revisions: fresh sessions, the same fixed acceptance checks, several repetitions, including a less capable model. record correctness, time, cost and human interventions. if the weaker model now does it reliably, the change needs less intelligence than it did. not yet run.
+rerun a task that was hard before a structural fix against the before and after revisions: fresh sessions, the same fixed acceptance checks, several repetitions, including a less capable model. record correctness, time, cost and human interventions, and count the cost of the fix itself. the thesis is wrong if the fix costs more than it saves over the next few similar changes, or if the weaker model does no better afterwards. not yet run.
+
+the examples here are the ones i chose to report, so read them as evidence the approach can work, not that it usually does.
 
 ## what i took from it
 
