@@ -22,17 +22,11 @@ that is, while there is value in the items on the right, i value the items on th
 
 ## try it on your repo
 
-paste this into a coding agent at the root of a repo:
+ask a coding agent, at the root of a repo:
 
-```text
-Audit every file of agent-facing text (AGENTS.md, rules, skills, docs written
-for agents). Classify each claim: restates the code (delete), could be a check
-(convert, then delete), judgement (keep if short), or wrong (fix or delete).
-Verify a sample of concrete claims against the code. Report bytes per bucket.
-Read-only.
-```
+> How can we make local development 10 times faster? We want it so quick and so cheap to build with this project.
 
-on one repo it flagged 40% of the agent docs for removal. more [prompts](prompts.md).
+when it answers, ask: *"is this more process, or smart engineering?"* on one repo, that pair produced nine changes in a day and got compiler feedback down to seconds. more [prompts](prompts.md).
 
 ## more
 

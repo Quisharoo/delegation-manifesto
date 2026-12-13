@@ -7,7 +7,8 @@ what makes them work:
 - **evidence, not opinion.** "rank by how often it changed" beats "what's wrong with my code".
 - **the cause in the code or tooling,** not the agent's behaviour, so the fix is structural.
 - **cited evidence and a fixed output,** read-only, so findings become tasks.
-- **targets that can't be met by tuning,** so they force a question about structure.
+- **targets that can't be met by tuning,** like 10x, so they force a question about structure.
+- **a follow-up that names the trap,** like "is this more process?", does as much as the opener.
 
 ## @poteto
 
@@ -46,6 +47,46 @@ found: 40% of 476 kb of agent docs could go; reasoning stayed accurate, descript
 
 ## mine
 
+the ones that changed the most in a week. they're short, ambitious and conversational; the follow-ups did as much work as the opener.
+
+### 10x faster to build
+
+> How can we make local development, especially when we need to use things like simulators or Xcode, 10 times faster? We want it so quick and so cheap to build with this project.
+
+then: *"is this more process, or smart engineering?"* and *"yes, without adding more process or unnecessary over-engineering."* principles 4, 8.
+
+found: nine changes in a day. logic moved out of the app so its tests run without launching a simulator, compiler feedback on app edits came down to seconds, and an unreachable code path was deleted on the way.
+
+### 10x faster to use
+
+> Make every app interaction 10x faster, and smoother, and 10x more enjoyable to use.
+
+then: *"forget the owners, assume nothing is being done about it"* and *"any measurements missing that make this harder to achieve?"* principles 1, 4.
+
+found: it measured before it touched anything, added real-device hang and launch reporting, then made six focused fixes: the coach's answer starts streaming sooner, social actions apply locally first, feed cards stop re-rendering on unrelated changes.
+
+### rebuild it with no status quo bias
+
+> Assume a weaker model wrote most of this code and made poor architecture, implementation and product calls. Audit it, critique it, and design the optimal greenfield approach with zero status quo bias.
+
+then: *"how do we get there?"* and *"do 1 now."* principles 2, 8. a short, provocative version of @jumperz's rebuild below.
+
+found: the second training-plan generator had no reason to exist. its replacement moved plan generation into the shared engine and deleted the old generator.
+
+### what's half finished?
+
+> big changes in the codebase this week, anything left half finished?
+
+then: *"you own this, proceed."* principles 8, 9.
+
+found: a feature that had landed in pieces. seven changes finished it end to end, with a test harness to see it working.
+
+### take stock
+
+> Take stock of today, what would you do?
+
+then: *"do that. let's get back to 100% health."* principle 9. run it at the end of a busy day; it finds what's red, stuck or orphaned.
+
 ### where agents struggle
 
 ```text
@@ -56,49 +97,15 @@ was genuinely big" and "friction". For each kind of friction, name the cause in
 the code or tooling, with evidence, and the structural fix. Read-only.
 ```
 
-principles 8, 9. needs the agents' logs on disk; [decant](https://github.com/dosu-ai/decant) indexes them. found: the cost was huge contexts re-read, not hard code. measure cost between events, not per session.
+principles 8, 9. needs the agents' logs on disk; [decant](https://github.com/dosu-ai/decant) indexes them. found: the cost was huge contexts re-read, not hard code.
 
-### what made the best sessions work
+### follow-ups that earn their place
 
-```text
-From the same logs, find the sessions that landed the most merged work per unit
-of cost. Discard volume that isn't value (one-line changes, file moves). For the
-top 4, read the opening prompt and the shape of the work. What did they share?
-Read-only.
-```
-
-principles 1, 9. found: a measured baseline, a brief citing a decision already made, a fresh context per slice.
-
-### second owners
-
-```text
-Find decisions that live in more than one place: duplicated types, constants,
-rules or explanations that could disagree. Show both locations, whether they
-already disagree, and which should own it. Rank by how often both changed in
-the last 90 days. Read-only.
-```
-
-principle 2. not yet run here as written.
-
-### failures that don't name the fix
-
-```text
-Find checks, tests and scripts whose failures don't say what to do: bare
-assertions, "failed", errors that only point to a log. Rank by how often they
-failed recently. For the top 5, write the message that names the fix. Read-only.
-```
-
-principle 5. not yet run here as written.
-
-### judgement made every time
-
-```text
-Find code that re-decides something already settled: regex or keyword matching
-over free text, a model choosing values code could compute. For each, say what
-would record the decision once: data, a type, constrained output. Read-only.
-```
-
-principle 3. not yet run here as written.
+- *"is this more process, or smart engineering?"* stops an agent answering a speed problem with a checklist.
+- *"forget the owners, assume nothing is being done"* stops it deferring to work that may never happen.
+- *"any measurements missing that make this harder?"* makes it measure before it fixes.
+- *"is this worth it?"* makes it weigh the cost of its own plan.
+- *"you own this, proceed."* hands over the decision, not just the task.
 
 ## @jumperz
 
