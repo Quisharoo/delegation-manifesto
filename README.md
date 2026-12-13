@@ -1,4 +1,4 @@
-# how i engineer
+# engineering manifesto
 
 code is cheap now. being right isn't.
 
