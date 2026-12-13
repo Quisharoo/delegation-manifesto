@@ -38,9 +38,9 @@ measure the time from edit to reliable verdict, and keep the tests that prove th
 - **example:** the same logger decision took 34 seconds to verify in the app and 3 in the shared package.
 - **revisit if:** most bugs live where components meet, so fast verdicts on the pieces buy false confidence. **instead:** make the integration loop fast.
 
-## 5. make it effortless for an agent to use
+## 5. make correctness independent of the author
 
-the next user is usually an agent with no memory and nobody watching. make the right change easy and the wrong one hard. prefer a check to an instruction, and an error that names the fix to one that says no. keep reasoning in prose; put descriptions in code, or generate them from it.
+the next person making a change might be a colleague unfamiliar with the code or an agent with no memory and nobody watching. make the right change easy and the wrong one hard. prefer a check to an instruction, and an error that names the fix to one that says no. keep reasoning in prose; put descriptions in code, or generate them from it.
 
 - **notice:** a failure says "assertion failed" and the agent searches a long log. a rule in prose keeps being broken. a doc names code that's gone, or lists files and counts.
 - **enforce it by:** failure messages that name the fix. a check that every name a doc mentions still exists. deleting prose once a test enforces the rule.
