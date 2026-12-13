@@ -35,6 +35,10 @@ when it answers, ask: *"is this more process, or smart engineering?"* on one rep
 - [briefs](briefs.md): how to hand the fix to an agent.
 - [incremnt](incremnt.md): the evidence, from one app.
 
+## how it's made
+
+ai agents write and maintain this repo, as they do the codebase it describes. the principles, decisions and evidence are mine; most of the words aren't. changes go through pull requests like any other code.
+
 ## license
 
 CC BY 4.0, see [LICENSE](LICENSE).
