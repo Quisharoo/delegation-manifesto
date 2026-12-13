@@ -32,6 +32,21 @@ the number that ended it: i ran 60 journeys with synthetic athletes the builders
 
 **reduce the cost of the next change.** one cleanup removed 34,646 lines and 173 files of dead code, unused dependencies and retired flags, with no change in behaviour. ci workflows that duplicated each other were merged. the payoff came a day after the engine decision: running plans arrived as a new set of named rules in the same engine (base, build, peak, taper; weekly distance up by at most 10%), not as a third generator.
 
+## what we used
+
+strategies first; the tools are examples, and will change.
+
+| strategy | what we used |
+| --- | --- |
+| keep logic with no ui where its tests run in seconds | a swift package: 3 seconds against 34 in the app |
+| get compiler feedback without a simulator | type-check only the changed files |
+| run only the checks a change can affect | a map from paths to the checks they need |
+| share machines by queueing, not contention | a lock around xcode builds, and leased simulators |
+| never let the model write values | schema-constrained output that points at word ranges in the athlete's message |
+| find friction in what agents spend | [decant](https://github.com/dosu-ai/decant), plus a script linking sessions to merged changes |
+| a fresh agent and a written brief per slice | brief files, with findings on a shared task tracker |
+| catch docs that name code that's gone | a check that every name a doc mentions still exists |
+
 ## what the session logs showed
 
 a week later i pointed the principles at the agents themselves: linked each session log to the merged changes it produced, and read the outliers. the [prompts](prompts.md) are reusable.
