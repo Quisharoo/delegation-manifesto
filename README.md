@@ -106,8 +106,7 @@ and to the code review guidelines: a new second owner of an existing decision is
 
 - **deletion vs verification.** how do we know whether a regression test that looks redundant is still protecting us?
 - **agent autonomy.** what evidence should an agent produce before it can merge and ship without me?
-
-resolved: **one owner vs offline use.** share the implementation in one package wherever the platforms allow it. where they don't, share the definition and generate the rest from it.
+- resolved: **one owner vs offline use.** share the implementation in one package wherever the platforms allow it. where they don't, share the definition and generate the rest from it.
 
 these are working beliefs, not laws. they should change when the evidence says so.
 
