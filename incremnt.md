@@ -46,6 +46,23 @@ a week later i pointed the principles at the agents themselves: linked each sess
 - a review while writing this found load rounding written twice in node, beside the engine's own. one owner is a direction, not a state you reach once.
 - the model still judges things code can't check: whether a sentence asks to add an exercise or only mentions it, or which workout "leg day" means. each is shown to the athlete before anything changes.
 
+## what the evidence supports
+
+| claim | evidence so far |
+| --- | --- |
+| separating ui-free logic makes verification faster | measured on the same logger decision |
+| duplicate decision owners cause drift | observed in the training engines and exercise catalog |
+| obsolete code can be removed without changing intended behaviour | reported cleanup; ongoing regression coverage still matters |
+| reducing agent-facing prose improves agent performance | hypothesis; blind comparison not yet run |
+| structural improvements reduce the cost of later changes | preliminary session evidence; needs matched before/after tasks |
+| the same approach scales to enterprise teams | not tested in this case study |
+
+the logger's 11x faster verdict is for one decision, not whole-app correctness or delivery speed.
+
+## the next experiment
+
+rerun a task that was hard before a structural fix against the before and after revisions: fresh sessions, the same fixed acceptance checks, several repetitions, including a less capable model. record correctness, time, cost and human interventions. if the weaker model now does it reliably, the change needs less intelligence than it did. not yet run.
+
 ## what i took from it
 
 when code is cheap, the expensive thing is not knowing which copy is right. most of the week was deleting second owners, not writing new code.

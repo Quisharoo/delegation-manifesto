@@ -2,6 +2,8 @@
 
 code is cheap now. being right isn't.
 
+none of these principles are new. what's changed is the cost of enforcing them: use agents to make the codebase less difficult, not to navigate it. use intelligence to reduce the intelligence the next change requires.
+
 **the need** over the request ([1](principles.md#1-understand-the-use-not-the-request))
 
 **one owner** over convenient copies ([2](principles.md#2-every-decision-has-one-owner))
@@ -30,7 +32,7 @@ Verify a sample of concrete claims against the code. Report bytes per bucket.
 Read-only.
 ```
 
-on one repo it found 40% of the agent docs could go. more [prompts](prompts.md).
+on one repo it flagged 40% of the agent docs for removal. more [prompts](prompts.md).
 
 ## more
 
