@@ -8,6 +8,7 @@ what makes them work:
 - **the cause in the code or tooling,** not the agent's behaviour, so the fix is structural.
 - **cited evidence and a fixed output,** read-only, so findings become tasks.
 - **targets that can't be met by tuning,** like 10x, so they force a question about structure.
+- **room to conclude nothing should change.** ask what's ugly but justified; an audit that recommends doing nothing can be the right answer.
 - **a follow-up that names the trap,** like "is this more process?", does as much as the opener.
 
 ## @poteto
@@ -101,6 +102,7 @@ principles 8, 9. needs the agents' logs on disk; [decant](https://github.com/dos
 
 ### follow-ups that earn their place
 
+- *"what here looks wrong but is right?"* balances a prompt that assumes the code is bad.
 - *"is this more process, or smart engineering?"* stops an agent answering a speed problem with a checklist.
 - *"forget the owners, assume nothing is being done"* stops it deferring to work that may never happen.
 - *"any measurements missing that make this harder?"* makes it measure before it fixes.
