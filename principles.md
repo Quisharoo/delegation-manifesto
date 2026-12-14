@@ -2,6 +2,8 @@
 
 my job is to shape systems so that any engineer (me, a colleague, an agent with no memory) can find the right change, make it in one place and know within seconds whether it worked.
 
+start with the [investment brief](investment-brief.md) if you're deciding where to spend the effort. these nine principles describe how i apply the manifesto in software.
+
 ## 1. understand the use, not the request
 
 understand what someone is trying to achieve before deciding what to build.
@@ -85,7 +87,7 @@ decisions first, evidence linked. people decide only what only a person can.
 
 ## enforcing them
 
-use the strongest mechanism that fits, and delete the weaker ones it replaces:
+first ask whether the work still needs doing. if it does, use the strongest mechanism that fits, and delete the weaker ones it replaces:
 
 1. **make it impossible:** types, one api.
 2. **generate it:** copies come from the owner; a check fails when they're stale.
@@ -109,6 +111,8 @@ and to review guidelines: a new second owner of an existing decision is a blocki
 
 ## tensions i haven't resolved
 
+- **the cost of a workaround.** cheaper execution helps both sides. how often would we have to repeat the work to justify changing the system? whose work gets harder if we do?
+- **prevention vs flexibility.** which legitimate exceptions would a new rule make impossible? who could challenge it?
 - **deletion vs verification.** how do we know a regression test that looks redundant isn't still protecting us?
 - **agent autonomy.** what evidence should an agent produce before it ships without me?
 - **delegation vs understanding.** review spreads knowledge as well as catching mistakes. if people only make the decisions reserved for them, how do they keep the understanding those decisions need?

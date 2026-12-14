@@ -116,3 +116,23 @@ principles 8, 9. needs the agents' logs on disk; [decant](https://github.com/dos
 imagine the code never existed. design three replacements (radical simplicity, maximum performance, the one you'd ship and maintain), prove them with isolated experiments, and compare each against what exists. deliver which decisions are necessary, the highest-leverage change, and a migration that keeps everything working. [full prompt](https://x.com/jumperz/status/2128095648108970158).
 
 principles 1, 8, at the scale of the system. run it before a rewrite, not weekly. not yet run here.
+
+## where to spend intelligence
+
+try these on one recent piece of work. these are new prompts, without measured results yet.
+
+### follow the work
+
+> trace one ordinary task from the request to the evidence that it worked. cite the steps where someone had to remember an exception, reconcile two answers, wait or ask for help. which steps needed judgement? where are you guessing?
+
+### question the instructions
+
+> pick an instruction people or agents use repeatedly. what does it protect? what would have to change for us to delete it? give the strongest reason to keep it.
+
+### reconsider an old decision
+
+> find an improvement we previously decided was too expensive. cite the original reason. compare what it costs today to make and maintain the change with what it costs to keep working around the problem. whose work gets harder?
+
+if there's a promising candidate, ask for a short [investment brief](investment-brief.md#the-brief). leave room to recommend doing nothing.
+
+> have we made the system easier to work with, or have we made ourselves better at working around it?

@@ -2,45 +2,73 @@
 
 execution is cheap now. attention isn't.
 
-this started as engineering principles — code is cheap now, being right isn't — but the principles are about delegated work anywhere: agents, teams, households. engineering is the first worked example, because code gives the strongest enforcement mechanisms and therefore the clearest evidence.
+we've spent years learning to live with complicated systems. we hire experienced people, write instructions and teach each other how to navigate them.
 
-none of these principles are new. the work to follow them has always competed with shipping features; what's changed is its cost: use agents to make the codebase less difficult, not to navigate it. use intelligence to reduce the intelligence the next change requires.
+now we're teaching agents to do the same.
 
-**the need** over the request ([1](principles.md#1-understand-the-use-not-the-request))
+we have another option.
 
-**one owner** over convenient copies ([2](principles.md#2-every-decision-has-one-owner))
+**use intelligence to reduce the intelligence the next change requires.**
 
-**decided once** over judged every time ([3](principles.md#3-judgement-interprets-code-decides))
+## what changed
 
-**checks** over instructions ([5](principles.md#5-make-it-effortless-for-an-agent-to-use), [7](principles.md#7-turn-failures-into-tests))
+the principles aren't new. the economics are.
 
-**measured outcomes** over reported intentions ([4](principles.md#4-make-correctness-cheap), [6](principles.md#6-verify-outcomes-not-intentions))
+we've all put off improvements we knew how to make because we couldn't justify the work. cheaper execution makes some of them worth another look.
 
-**deleting** over adding ([8](principles.md#8-reduce-the-cost-of-the-next-change))
+it also makes the workaround cheaper. sometimes i'd keep it.
 
-**decisions** over progress reports ([9](principles.md#9-protect-human-attention))
+## what i value
 
-that is, while there is value in the items on the right, i value the items on the left more.
+[**the need**](principles.md#1-understand-the-use-not-the-request) over the request
 
-## try it on your repo
+[**one owner**](principles.md#2-every-decision-has-one-owner) over convenient copies
 
-ask a coding agent, at the root of a repo:
+[**decided once**](principles.md#3-judgement-interprets-code-decides) over judged every time
 
-> How can we make local development 10 times faster? We want it so quick and so cheap to build with this project.
+[**prevention**](principles.md#5-make-it-effortless-for-an-agent-to-use) over instruction ([turn failures into tests](principles.md#7-turn-failures-into-tests))
 
-when it answers, ask: *"is this more process, or smart engineering?"* on one repo, that pair got compiler feedback on app edits down to seconds, and logic tests running without a simulator. more [prompts](prompts.md).
+[**measured outcomes**](principles.md#6-verify-outcomes-not-intentions) over reported intentions ([make correctness cheap](principles.md#4-make-correctness-cheap))
+
+[**less to maintain**](principles.md#8-reduce-the-cost-of-the-next-change) over more to understand
+
+[**judgement**](principles.md#9-protect-human-attention) over supervision
+
+there's value in the things on the right. we've become very good at them. i wonder how often we still need them.
+
+## where to start
+
+take something you did this week that you'll probably do again.
+
+- what genuinely required judgement?
+- what did you have to remember, reconcile or work around?
+- what could you change today that you couldn't previously justify?
+- how would you know it helped? whose work might get harder?
+- what could you stop doing afterwards?
+
+[try it on a piece of work](investment-brief.md) or [ask an agent](prompts.md#where-to-spend-intelligence).
+
+## the test
+
+imagine tomorrow you lose access to your most experienced colleague, your best agent, your carefully curated instructions and your own memory of how the system works.
+
+what becomes difficult again?
+
+that's where you've been storing intelligence.
+
+**now decide whether that's where it belongs.**
 
 ## more
 
-- [principles](principles.md): how to notice each one is broken, enforce it, and when to revisit it.
-- [prompts](prompts.md): prompts that find where a codebase hurts.
-- [briefs](briefs.md): how to hand the fix to an agent.
-- [incremnt](incremnt.md): the evidence, from one app.
+- [principles](principles.md) and when to reconsider them.
+- [prompts](prompts.md#10x-faster-to-build) that uncovered real problems.
+- [briefs](briefs.md) for handing over the work.
+- [incremnt](incremnt.md), what happened when i tried and what i haven't proved.
 
 ## how it's made
 
-ai agents write and maintain this repo, as they do the codebase it describes. the principles, decisions and evidence are mine; most of the words aren't. changes go through pull requests like any other code.
+ai agents write and maintain this repository. the principles, decisions and evidence are mine. most of the words aren't.
 
 ## license
 
-CC BY 4.0, see [LICENSE](LICENSE).
+[CC BY 4.0](LICENSE).
