@@ -100,7 +100,7 @@ if a check needs a regex over source code, the design is wrong, not the check. w
 add this to the repo's agent instructions:
 
 ```md
-Engineering principles: [engineering manifesto](https://github.com/Quisharoo/engineering-manifesto).
+Delegation principles: [the delegation manifesto](https://github.com/Quisharoo/delegation-manifesto).
 Enforce them with the strongest mechanism that fits (types, generated copies, behaviour tests), never a regex over source.
 When a breach slips through, the fix adds the check that would have caught it, and that check's failure names the principle and the fix.
 ```
