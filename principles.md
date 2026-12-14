@@ -117,6 +117,7 @@ and to review guidelines: a new second owner of an existing decision is a blocki
 
 ## history
 
+- 2026-12: renamed from engineering manifesto to delegation manifesto. the principles are about delegated work anywhere; engineering is the first worked example.
 - 2026-12: "revisit if … instead" replaced "wrong if", which mostly described a principle done badly. added "notice". principle 5 now separates reasoning from descriptions, after an [audit of agent docs](incremnt.md#what-the-session-logs-showed). the readme states the thesis: ai changes the cost of enforcing these, not the principles.
 
 these are working beliefs, not laws. they change when the evidence does.
