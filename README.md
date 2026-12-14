@@ -1,6 +1,8 @@
-# engineering manifesto
+# delegation manifesto
 
-code is cheap now. being right isn't.
+execution is cheap now. attention isn't.
+
+this started as engineering principles — code is cheap now, being right isn't — but the principles are about delegated work anywhere: agents, teams, households. engineering is the first worked example, because code gives the strongest enforcement mechanisms and therefore the clearest evidence.
 
 none of these principles are new. the work to follow them has always competed with shipping features; what's changed is its cost: use agents to make the codebase less difficult, not to navigate it. use intelligence to reduce the intelligence the next change requires.
 
