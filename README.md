@@ -58,6 +58,8 @@ that's where you've been storing intelligence.
 
 **now decide whether that's where it belongs.**
 
+[the attention manifesto](attention.md) asks the question behind this one. what would you do with the attention you recovered?
+
 ## more
 
 - [principles](principles.md) and when to reconsider them.
