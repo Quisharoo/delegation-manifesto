@@ -1,4 +1,4 @@
-# the delegation manifesto
+# delegation manifesto
 
 execution is cheap now. attention isn't.
 
