@@ -56,17 +56,7 @@ choose the strongest mechanism justified by its cost. often that's the one alrea
 ### the investment decision
 making something easier to delegate has a cost. so does continuing to work around it.<br><br>how frequently does this work occur? answer with a count from evidence, not an impression. what would it cost to remove the difficulty? what new obligations would we introduce? who owns what we'd change, and whose work would become easier or harder?<br><br>ai reduces the cost of both removing problems and working around them. reconsider the economics of each.
 ### evidence before principles
-a principle applies only when its evidence is attached, observed rather than remembered.
-
-| when you see | show |
-|---|---|
-| two copies of a decision | both locations, and when they last disagreed |
-| a recurring failure | how many times it happened |
-| slow verification | the measured time from edit to verdict |
-| an instruction that keeps being broken | the instances where it was broken |
-| a failure that doesn't explain itself | the failure, quoted |
-
-without the evidence, report what you saw and leave the system alone.
+a principle applies only when its evidence is attached, observed rather than remembered. two copies of a decision: both locations, and when they last disagreed. a recurring failure: how many times it happened. slow verification: the measured time from edit to verdict. an instruction that keeps being broken: the instances. a failure that doesn't explain itself: the failure, quoted.<br><br>without the evidence, report what you saw and leave the system alone.
 ### the test
 give the same task to somebody unfamiliar with the system. can they discover what matters, make the change and establish that it worked? can somebody else confidently review the outcome?<br><br>how much assistance, judgement and attention did the entire process consume? repeat the exercise after your investment.
 
