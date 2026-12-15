@@ -70,16 +70,18 @@ a week later i pointed the principles at the agents themselves: linked each sess
 | duplicate decision owners cause drift | observed in the training engines and exercise catalog |
 | obsolete code can be removed without changing intended behaviour | reported cleanup; ongoing regression coverage still matters |
 | reducing agent-facing prose improves agent performance | hypothesis; blind comparison not yet run |
-| structural improvements reduce the cost of later changes | preliminary session evidence; needs matched before/after tasks |
+| structural improvements reduce the cost of later changes | [one paired diagnosis](replay.md) saved investigation for one model. whole tasks remain untested |
 | blind rounds are independent verification | partly: testers and graders were fresh agents, judged against a bar i set; independent of the builders, not of models |
 | the simplification is sustained, not a one-off cleanup | not yet measured; needs complexity tracked over months |
 | the same approach scales to enterprise teams | not tested in this case study |
 
 the logger's 11x faster verdict is for one decision, not whole-app correctness or delivery speed.
 
-## the next experiment
+## the first replay
 
-rerun a task that was hard before a structural fix against the before and after revisions: fresh sessions, the same fixed acceptance checks, several repetitions, including a less capable model. record correctness, time, cost and human interventions, and count the cost of the fix itself. the thesis is wrong if the fix costs more than it saves over the next few similar changes, or if the weaker model does no better afterwards. not yet run.
+[what did the error save?](replay.md) reports twelve fresh attempts at the same screenshot failure. one model stopped opening files. the other gave a better rerun command without improving its score. the question and the scoring rule disagreed about what “no” meant.
+
+next i'd repeat the whole task through verification, including the cost of the fix and any human help. the investment has to earn its keep over subsequent changes.
 
 the examples here are the ones i chose to report, so read them as evidence the approach can work, not that it usually does.
 
