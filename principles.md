@@ -1,127 +1,188 @@
-# the principles behind it
+# the principles of delegation
 
-my job is to shape systems so that any engineer (me, a colleague, an agent with no memory) can find the right change, make it in one place and know within seconds whether it worked.
+these are the principles i would apply during [those six months](README.md#a-thought-experiment).
 
-start with the [investment brief](investment-brief.md) if you're deciding where to spend the effort. these nine principles describe how i apply the manifesto in software.
+none of them depend on autonomous software engineering becoming a reality.
 
-## 1. understand the use, not the request
+## 1. judgement interprets. code decides.
 
-understand what someone is trying to achieve before deciding what to build.
+> what if you only had to exercise judgement when you encountered something genuinely new?
 
-- **notice:** the spec describes a solution, not a need. the work shipped and nobody can say who it helped.
-- **enforce it by:** judgement. write the need down before the solution, where the work is tracked.
-- **example:** the request was a video renderer for exercise demos. the need was demos that look polished and scale to hundreds of exercises, which a renderer doesn't give you.
-- **revisit if:** asking why delays more work than it redirects. **instead:** build what's asked and measure whether it gets used.
+we are increasingly writing instructions for intelligent agents to perform work that could be expressed deterministically in software.
 
-## 2. every decision has one owner
+a skill that explains how to validate a change. a prompt that describes an architectural constraint. an agent that checks whether two implementations agree.
 
-each decision has one place where you'd change your mind. explanations come from the same rule.
+before teaching intelligence how to perform a task, ask whether the task still requires intelligence.
 
-- **notice:** the same type, constant or list in two places. a fix shipped twice. an explanation that disagrees with the value it explains.
-- **enforce it by:** making a second owner impossible (types, one api) or pointless (copies generated from the owner, with a check that fails when they're stale). write explanations from the rule's own data.
-- **example:** exercise animations kept their own list of muscles beside the catalog's. the deadlift lit up the quads while the catalog said hamstrings.
-- **revisit if:** changes wait on the owner more often than copies drift. **instead:** let copies diverge on purpose, with a test that they agree where it matters.
+encode established decisions in types, rules and functions. constrain available actions to valid operations. reserve intelligence for ambiguity, interpretation and judgement.
 
-## 3. judgement interprets; code decides
+**revisit if** maintaining the rules becomes more expensive or less reliable than exercising judgement.
 
-use intelligence where meaning is ambiguous. once it's agreed, decide deterministically.
+## 2. design for a contributor with no memory
 
-- **notice:** keyword or regex matching decides what someone meant. a model writes a number code could compute. the same judgement is made on every request.
-- **enforce it by:** recording each judgement once, as data the code reads. the model chooses from typed options; code computes the values. deterministic isn't correct: test the rules themselves against outcomes judged by someone who didn't write them.
-- **example:** whether a paused squat moves like a squat is decided once, in exercise identity. code picks its animation from that.
-- **revisit if:** the rules keep needing exceptions that judgement would have handled. **instead:** keep judgement in the loop, record each call and its outcome, and turn the recurring ones into rules.
+> what would have to be true about your system for you to delete every skill, prompt and instruction file tomorrow?
 
-## 4. make correctness cheap
+every instruction is an opportunity to examine the system that made it necessary.
 
-measure the time from edit to reliable verdict, and keep the tests that prove the parts work together.
+"always update both files" suggests a duplicated decision.
 
-- **notice:** a logic change with no ui needs the app built and launched to verify. tests fail on one device and pass on another.
-- **enforce it by:** keeping ui-free logic in the package whose tests run in seconds. refuse to run on the wrong device, or fail naming the right one.
-- **example:** the same logger decision took 34 seconds to verify in the app and 3 in the shared package.
-- **revisit if:** most bugs live where components meet, so fast verdicts on the pieces buy false confidence. **instead:** make the integration loop fast.
+"never use this api" suggests an operation that shouldn't be available.
 
-## 5. make it effortless for an agent to use
+"remember to run these checks" suggests missing automation.
 
-the next user is usually an agent with no memory and nobody watching. make the right change easy and the wrong one hard. prefer a check to an instruction, and an error that names the fix to one that says no. keep reasoning in prose; put descriptions in code, or generate them from it.
+make the correct path discoverable, the incorrect path difficult and failures self-explanatory.
 
-- **notice:** a failure says "assertion failed" and the agent searches a long log. a rule in prose keeps being broken. a doc names code that's gone, or lists files and counts.
-- **enforce it by:** failure messages that name the fix. a check that every name a doc mentions still exists. deleting prose once a test enforces the rule.
-- **example:** in one repo, about 40% of the agent docs were flagged for removal ([not yet blind-tested](incremnt.md#what-the-evidence-supports)). decision records were wrong on 0 of 29 claims; pages describing the code were wrong on 11 of 26.
-- **revisit if:** agents reliably follow the prose, and it stays accurate without upkeep. **instead:** keep it, and test it blind against less of it.
+preserve reasoning. generate descriptions. enforce constraints.
 
-## 6. verify outcomes, not intentions
+**revisit if** a short, reliable instruction handles an infrequent situation more economically than a permanent mechanism.
 
-"saved" is reported by the thing that saved it, not the thing that asked.
+## 3. make correctness cheap
 
-- **notice:** "done" comes from whoever did the work. "merged" is claimed without fetching main.
-- **enforce it by:** taking confirmation from the system: the fetched main branch, the uploaded build, a measurement.
-- **example:** a 3d squat looked right on screen. measuring the mesh showed the bar inside the back for the whole rep.
-- **revisit if:** confirmations almost never disagree, and getting them costs more than the occasional miss. **instead:** spot-check a sample.
+> what if every contributor could establish whether their change worked within seconds?
 
-## 7. turn failures into tests
+the cost of verification influences how frequently we verify, how much we change between checks and how quickly we discover mistakes.
 
-reproduce the conditions that caused a failure; don't wait for it to happen again.
+measure the time between an edit and trustworthy feedback.
 
-- **notice:** a bug fixed twice. a flaky test retried. main already red before your change.
-- **enforce it by:** fixing every miss with the check that would have caught it. every scheduled check has an owner who is alerted.
-- **example:** a barbell passing through the body became a contact test sampled at 161 points through the rep.
-- **revisit if:** the reproduction takes longer than the fix, and those bugs don't come back. **instead:** record the failure, and write the test the second time.
+make relevant checks discoverable, reliable and fast. isolate what can be verified independently. retain the tests that prove the components work together.
 
-## 8. reduce the cost of the next change
+the cost of obtaining confidence is an architectural concern.
 
-every addition says what it removes, replaces or justifies keeping.
+**revisit if** isolated checks create misplaced confidence. invest in making integration feedback equally accessible.
 
-- **notice:** one change costs far more than similar ones. the old path stays beside the new one.
-- **enforce it by:** deleting the old path in the same change. generating what would be maintained by hand. when a change is expensive, read the session, find the friction and fix it in the code; never set a budget.
-- **example:** replacing hotlinked exercise photos also deleted the image prefetcher, the photo-flip code and their tests.
-- **revisit if:** the code is meant to be thrown away, and learning fast matters more than changing cheaply. **instead:** build the spike fast, then delete it.
+## 4. make confidence independent of authorship
+
+> what if you weren't allowed to know who produced a change?
+
+imagine reviewing a change without knowing whether it came from your most trusted principal engineer, a graduate or an autonomous agent.
+
+what evidence would you require?
+
+establish acceptance criteria independently of the implementation. verify observable outcomes. demonstrate that regression tests catch the original failure. identify what remains unverified.
+
+continually increase the proportion of confidence you can derive from evidence.
+
+**revisit if** the evidence fails to capture risks that experienced contributors consistently identify. understand what they're seeing.
+
+## 5. every decision has one owner
+
+> what if changing your mind required changing exactly one thing?
+
+every independent representation of a decision creates an obligation to maintain agreement.
+
+we frequently delegate that obligation to people's memories, code reviews, documentation and increasingly, agents.
+
+remove the obligation wherever possible.
+
+give each decision one authoritative definition. derive alternative representations from it. generate copies where sharing an implementation is impractical.
+
+explanations should come from the same rules that produce the behaviour.
+
+**revisit if** coordination becomes more expensive than deliberate divergence.
+
+## 6. make failures improve the system
+
+> what if every mistake caught in code review was the last time a human had to catch it?
+
+a failure reveals something about what the system currently permits.
+
+when something goes wrong, ask:
+
+1. could we eliminate the underlying condition?
+2. could we make the invalid state impossible to represent?
+3. could we detect the entire category of failure automatically?
+4. what would still require human judgement?
+
+share responsibility for prevention. identifying a problem shouldn't automatically make somebody responsible for solving it.
+
+**revisit if** prevention introduces disproportionate complexity or restricts legitimate behaviour.
+
+## 7. reduce the cost of the next change
+
+> what if every piece of work left the system easier to change?
+
+every abstraction, dependency, configuration option, test and instruction creates an ongoing commitment.
+
+cheap implementation makes those commitments particularly easy to acquire.
+
+investigate expensive changes. remove obsolete paths. establish what each addition replaces and what it obliges future contributors to maintain.
+
+keep improvements independently reviewable.
+
+**revisit if** the implementation is genuinely disposable and the immediate objective is learning.
+
+## 8. understand the use, not the request
+
+> what if you could deliver everything you were asked for by tomorrow morning? how confident are you that you'd be building the right things?
+
+as execution becomes cheaper, understanding what deserves execution becomes increasingly valuable.
+
+establish the desired outcome. involve relevant expertise before committing to an approach. give whoever owns the work enough context and authority to challenge the proposed solution.
+
+**revisit if** delivering a reversible solution and observing its use is the cheapest way to understand the problem.
 
 ## 9. protect human attention
 
-decisions first, evidence linked. people decide only what only a person can.
+> what if your organisation produced one hundred times as many changes tomorrow, with exactly the same number of people available to review them?
 
-- **notice:** you ask "how's it going?" to learn something merged. an agent polls other agents for hours inside a huge context.
-- **enforce it by:** reporting each outcome unprompted, decision first. workers announce when they're done; each slice gets a fresh session.
-- **example:** the most expensive agent sessions i measured made no edits; about half their calls were polling.
-- **revisit if:** mistakes reach users that a person reading the change would have caught. **instead:** put a person back on that kind of change, and record what they catch.
+which responsibilities would you automate?
 
-## enforcing them
+which would you preserve?
 
-first ask whether the work still needs doing. if it does, use the strongest mechanism that fits, and delete the weaker ones it replaces:
+what would you want your most experienced engineers thinking about?
 
-1. **make it impossible:** types, one api.
-2. **generate it:** copies come from the owner; a check fails when they're stale.
-3. **test behaviour,** with a failure that names the fix.
-4. **review,** for judgement calls only.
-5. **prose,** for reasoning only, deleted once something stronger covers it.
+automate the establishment of facts. surface uncertainty, competing priorities and consequential decisions. preserve opportunities for mentorship and shared understanding.
 
-if a check needs a regex over source code, the design is wrong, not the check. when a breach slips through, its fix adds the check that would have caught it.
+protect the capacity of the people improving the system, even when doing so temporarily reduces delivery.
 
-## using them in a repo
+**revisit if** reducing involvement erodes the understanding people need to exercise good judgement.
 
-add this to the repo's agent instructions:
+---
 
-```md
-Delegation principles: [the delegation manifesto](https://github.com/Quisharoo/delegation-manifesto).
-Enforce them with the strongest mechanism that fits (types, generated copies, behaviour tests), never a regex over source.
-When a breach slips through, the fix adds the check that would have caught it, and that check's failure names the principle and the fix.
-```
+# putting it into practice
 
-and to review guidelines: a new second owner of an existing decision is a blocking finding.
+## the order of preference
 
-## tensions i haven't resolved
+when you encounter a recurring demand on intelligence, work down this list.
 
-- **the cost of a workaround.** cheaper execution helps both sides. how often would we have to repeat the work to justify changing the system? whose work gets harder if we do?
-- **prevention vs flexibility.** which legitimate exceptions would a new rule make impossible? who could challenge it?
-- **deletion vs verification.** how do we know a regression test that looks redundant isn't still protecting us?
-- **agent autonomy.** what evidence should an agent produce before it ships without me?
-- **delegation vs understanding.** review spreads knowledge as well as catching mistakes. if people only make the decisions reserved for them, how do they keep the understanding those decisions need?
-- **measuring without targeting.** agent cost per change finds friction. as a budget, it teaches agents to skip verification.
-- resolved: **one owner vs offline use.** share the implementation where platforms allow it; elsewhere share the definition and generate the rest.
+| | mechanism | question |
+|---|---|---|
+| 1 | **eliminate** | does this work need to exist? |
+| 2 | **constrain** | can we make the mistake impossible? |
+| 3 | **derive** | can we generate the answer from something we already know? |
+| 4 | **compute** | can we express the decision deterministically? |
+| 5 | **verify** | can we establish correctness automatically? |
+| 6 | **instruct** | would additional context reliably resolve it? |
+| 7 | **exercise judgement** | what genuinely requires intelligence? |
 
-## history
+choose the strongest mechanism justified by its cost.
 
-- 2026-12: renamed from engineering manifesto to delegation manifesto. the principles are about delegated work anywhere; engineering is the first worked example.
-- 2026-12: "revisit if … instead" replaced "wrong if", which mostly described a principle done badly. added "notice". principle 5 now separates reasoning from descriptions, after an [audit of agent docs](incremnt.md#what-the-session-logs-showed). the readme states the thesis: ai changes the cost of enforcing these, not the principles.
+remove the obligations it replaces.
 
-these are working beliefs, not laws. they change when the evidence does.
+## the investment decision
+
+making something easier to delegate has a cost. so does continuing to work around it.
+
+how frequently does this work occur? what would it cost to remove the difficulty? what new obligations would we introduce? whose work would become easier or harder?
+
+ai reduces the cost of both removing problems and working around them.
+
+reconsider the economics of each.
+
+[ask an agent to trace the work](prompts.md) · [weigh the investment](investment-brief.md) · [brief whoever takes it on](briefs.md)
+
+## the test
+
+give the same task to somebody unfamiliar with the system.
+
+can they discover what matters, make the change and establish that it worked?
+
+can somebody else confidently review the outcome?
+
+how much assistance, judgement and attention did the entire process consume?
+
+repeat the exercise after your investment.
+
+**measure what the system now requires of everyone involved.**
+
+[six months from now](README.md#six-months-from-now)
