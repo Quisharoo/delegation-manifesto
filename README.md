@@ -35,7 +35,7 @@ before closing your next substantial session, ask the agent:
 > - which skills, prompts or instructions could better software design make redundant?
 > - what would you change today to make this task significantly easier for your successor?
 >
-> ground your answers in evidence from this session. distinguish inherent complexity from accidental complexity. recommend the smallest worthwhile interventions, including their ongoing cost. you may conclude that nothing warrants changing.
+> ground every answer in evidence you observed in this session, not remembered. for anything you'd change, say what already handles it, how often the problem occurs and who would bear the cost of changing it. distinguish inherent complexity from accidental complexity. recommend the smallest worthwhile interventions, including their ongoing cost. nothing warranting change is a common and useful answer.
 
 ask the same questions of the people who reviewed the work. then use that intelligence to investigate and implement the improvements worth making.
 ## the thesis
@@ -43,7 +43,7 @@ some work inherently requires intelligence. understanding a customer, interpreti
 
 **use intelligence to reduce the intelligence the next change requires.**
 ## the principles of delegation
-these are the principles i would apply during those six months. none of them depend on autonomous software engineering becoming a reality.
+these are the principles i would apply during those six months. none of them depend on autonomous software engineering becoming a reality.<br><br>they are for recurring work, not single incidents. before applying any of them, establish what already handles the problem, how often it occurs and who owns it. if you can't put a number on how often, describe what you found and stop there. most of the time, the right answer is to leave the system alone.
 ### 1. judgement interprets. code decides.
 > what if you only had to exercise judgement when you encountered something genuinely new?
 
@@ -63,11 +63,11 @@ imagine reviewing a change without knowing whether it came from your most truste
 ### 5. every decision has one owner
 > what if changing your mind required changing exactly one thing?
 
-every independent representation of a decision creates an obligation to maintain agreement. we frequently delegate that obligation to people's memories, code reviews, documentation and increasingly, agents. remove the obligation wherever possible.<br><br>give each decision one authoritative definition. derive alternative representations from it. generate copies where sharing an implementation is impractical. explanations should come from the same rules that produce the behaviour.<br><br>**revisit if** coordination becomes more expensive than deliberate divergence.
+every independent representation of a decision creates an obligation to maintain agreement. we frequently delegate that obligation to people's memories, code reviews, documentation and increasingly, agents. remove the obligation wherever possible, once you've shown it costs something: two copies cost only when they drift, so show both locations and when they last disagreed.<br><br>give each decision one authoritative definition. derive alternative representations from it. generate copies where sharing an implementation is impractical. explanations should come from the same rules that produce the behaviour.<br><br>in a shared codebase, the owner may be another team. consolidating then means coordinating with them, and that cost belongs in the decision.<br><br>**revisit if** coordination becomes more expensive than deliberate divergence.
 ### 6. make failures improve the system
-> what if every mistake caught in code review was the last time a human had to catch it?
+> what if every recurring mistake caught in code review was the last time a human had to catch it?
 
-a failure reveals something about what the system currently permits. when something goes wrong, ask:<br>• could we eliminate the underlying condition?<br>• could we make the invalid state impossible to represent?<br>• could we detect the entire category of failure automatically?<br>• what would still require human judgement?<br><br>share responsibility for prevention. identifying a problem shouldn't automatically make somebody responsible for solving it.<br><br>**revisit if** prevention introduces disproportionate complexity or restricts legitimate behaviour.
+a failure reveals something about what the system currently permits. most failures happen once: fix them, record them and move on. build prevention the second time. when a failure recurs, ask:<br>• could we eliminate the underlying condition?<br>• could we make the invalid state impossible to represent?<br>• could we detect the entire category of failure automatically?<br>• what would still require human judgement?<br><br>share responsibility for prevention. identifying a problem shouldn't automatically make somebody responsible for solving it.<br><br>**revisit if** prevention introduces disproportionate complexity or restricts legitimate behaviour.
 ### 7. reduce the cost of the next change
 > what if every piece of work left the system easier to change?
 
@@ -80,10 +80,11 @@ every abstraction, dependency, configuration option, test and instruction create
 which responsibilities would you automate? which would you preserve? what would you want your most experienced engineers thinking about?<br><br>automate the establishment of facts. surface uncertainty, competing priorities and consequential decisions. preserve opportunities for mentorship and shared understanding. protect the capacity of the people improving the system, even when doing so temporarily reduces delivery.<br><br>**revisit if** reducing involvement erodes the understanding people need to exercise good judgement.
 ## putting it into practice
 ### the order of preference
-when you encounter a recurring demand on intelligence, work down this list.
+when you encounter a recurring demand on intelligence, start by describing what already exists, then work down this list.
 
 | | mechanism | question |
 |---|---|---|
+| 0 | **keep** | what already handles this, who owns it, and what evidence shows it isn't enough? |
 | 1 | **eliminate** | does this work need to exist? |
 | 2 | **constrain** | can we make the mistake impossible? |
 | 3 | **derive** | can we generate the answer from something we already know? |
@@ -92,9 +93,11 @@ when you encounter a recurring demand on intelligence, work down this list.
 | 6 | **instruct** | would additional context reliably resolve it? |
 | 7 | **exercise judgement** | what genuinely requires intelligence? |
 
-choose the strongest mechanism justified by its cost. remove the obligations it replaces.
+choose the strongest mechanism justified by its cost. often that's the one already in place. remove the obligations it replaces.
 ### the investment decision
-making something easier to delegate has a cost. so does continuing to work around it.<br><br>how frequently does this work occur? what would it cost to remove the difficulty? what new obligations would we introduce? whose work would become easier or harder?<br><br>ai reduces the cost of both removing problems and working around them. reconsider the economics of each.
+making something easier to delegate has a cost. so does continuing to work around it.<br><br>how frequently does this work occur? answer with a count from evidence, not an impression. what would it cost to remove the difficulty? what new obligations would we introduce? who owns what we'd change, and whose work would become easier or harder?<br><br>ai reduces the cost of both removing problems and working around them. reconsider the economics of each.
+### evidence before principles
+a principle applies only when its evidence is attached, observed rather than remembered. two copies of a decision: both locations, and when they last disagreed. a recurring failure: how many times it happened. slow verification: the measured time from edit to verdict. an instruction that keeps being broken: the instances. a failure that doesn't explain itself: the failure, quoted.<br><br>without the evidence, report what you saw and leave the system alone.
 ### the test
 give the same task to somebody unfamiliar with the system. can they discover what matters, make the change and establish that it worked? can somebody else confidently review the outcome?<br><br>how much assistance, judgement and attention did the entire process consume? repeat the exercise after your investment.
 
@@ -104,11 +107,13 @@ imagine you've spent six months consolidating decisions, enforcing constraints, 
 
 **would you want your old system back?**
 ## use the manifesto with an agent
-copy [the delegation folder](.agents/skills/delegation) into `.agents/skills/` in a project, or into `~/.agents/skills/` for all your local Codex projects. keep its `references/` folder alongside `SKILL.md`.
-- `$delegation investigate` traces a recent change and finds the most worthwhile improvement.
+copy [the delegation folder](.agents/skills/delegation) into `.agents/skills/` in a project, or into `~/.agents/skills/` for all your local Codex projects. keep its `references/` folder alongside `SKILL.md`.<br><br>give the agent the outcome to own, not the manifesto to apply. it works best when it may conclude that no principle is worth acting on.
+- `$delegation investigate` traces a recent change and finds the most worthwhile improvement, if there is one.
 - `$delegation apply` uses the nine principles on the task or diff you specify.
 - `$delegation reflect` reviews the session you just completed.
 
 <!-- After editing the principles, run python3 scripts/sync_principles.py and commit the generated reference. Verify with --check. -->
+## changes
+- 2026-12: added **keep** as the first step, a frequency gate before the principles and an evidence table. principle 6 now waits for a failure to recur. applied to a codebase i don't own, the manifesto led an agent to propose two changes that weren't needed. existing checks and ownership already handled one; the other case had come up a handful of times. both times it matched a principle to the situation without asking what already existed or how often it happened. the skill now gives the agent ownership of the outcome, including permission to set the manifesto aside.
 ## license
 [CC BY 4.0](LICENSE)
