@@ -297,4 +297,14 @@ the same responsibility for the software you produce.
 
 ---
 
+## use the manifesto with an agent
+
+copy [the delegation folder](.agents/skills/delegation) into `.agents/skills/` in a project, or into `~/.agents/skills/` for all your local Codex projects. keep its `references/` folder alongside `SKILL.md`.
+
+- `$delegation investigate` traces a recent change and finds the most worthwhile improvement.
+- `$delegation apply` uses the nine principles on the task or diff you specify.
+- `$delegation reflect` reviews the session you just completed.
+
+<!-- After editing the principles, run python3 scripts/sync_principles.py and commit the generated reference. Verify with --check. -->
+
 [CC BY 4.0](LICENSE)
