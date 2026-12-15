@@ -6,13 +6,15 @@ license: CC-BY-4.0
 
 # Delegation
 
-Read [all nine principles](references/principles.md) relative to this skill. Work in the user's target project. Imagine preparing the project for autonomous changes in six months. Which investments would still pay off if autonomy never arrived? The question throughout is what the next contributor and reviewer could safely stop doing.
+Read [all nine principles](references/principles.md) relative to this skill. Work in the user's target project. You own the outcome, not the manifesto: the principles are a lens, not instructions. If applying one isn't worthwhile here, say so and don't. The question throughout is what the next contributor and reviewer could safely stop doing, and whether the current design already lets them.
 
 Choose the mode from the request. With no specific task, investigate. Investigation, review and reflection are read-only unless the user asks for changes.
 
 ## Start with the work
 
 Read applicable project instructions. Locate the relevant entry point, decision owner and check. Use the project's own terminology and commands. Trace a concrete behaviour from request to observable result before recommending changes. Limit exploration to the task. State any missing context that affects confidence.
+
+Before any principle, answer three questions with evidence observed in this session: what already handles this, who owns it, and how often the problem occurs. Without a number for how often, report what you found and recommend nothing. A single failure or review comment is usually fixed once; propose prevention only when it recurs.
 
 Consider all nine principles. Follow the evidence where it matters, including each principle's reason to reconsider. Avoid a checklist of nine findings.
 
@@ -24,7 +26,7 @@ Ask what would have to be true for a newcomer to repeat the change safely. Ident
 
 ## Apply
 
-Establish the intended outcome and risks. Find the existing source of truth and the cheapest trustworthy check. For a review, examine the diff and report concrete issues with locations and consequences. For implementation, make the smallest authorised change, run relevant checks and explain what they establish. Preserve necessary integration and human checks. Keep unrelated improvements separate.
+Establish the intended outcome and risks. For one piece of feedback or one failure, the default is to fix it. Find the existing source of truth and the cheapest trustworthy check. For a review, examine the diff and report concrete issues with locations and consequences. For implementation, make the smallest authorised change, run relevant checks and explain what they establish. Preserve necessary integration and human checks. Keep unrelated improvements separate.
 
 ## Reflect
 
@@ -32,4 +34,4 @@ Use the actual session. Which step required rediscovery, correction, waiting or 
 
 ## Report
 
-Lead with the result. For worthwhile improvements, cite evidence such as a path and line, commit, test result or observed session step. Rank by likely recurring effort or risk removed relative to upkeep. State the smallest intervention, who bears the cost, and how to repeat the task to verify the benefit without losing coverage. Distinguish measured results from estimates. If nothing warrants changing, say why.
+Lead with the result. If nothing warrants changing, say so first and why. For worthwhile improvements, cite evidence you read in this session, such as a path and line, commit, test result or observed session step; never cite what you remember but didn't check. Rank by likely recurring effort or risk removed relative to upkeep. State the smallest intervention, who bears the cost, and how to repeat the task to verify the benefit without losing coverage. Distinguish measured results from estimates.

@@ -2,7 +2,7 @@
 [The delegation manifesto](https://github.com/Quisharoo/delegation-manifesto) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## the principles of delegation
-these are the principles i would apply during those six months. none of them depend on autonomous software engineering becoming a reality.
+these are the principles i would apply during those six months. none of them depend on autonomous software engineering becoming a reality.<br><br>they are for recurring work, not single incidents. before applying any of them, establish what already handles the problem, how often it occurs and who owns it. if you can't put a number on how often, describe what you found and stop there. most of the time, the right answer is to leave the system alone.
 ### 1. judgement interprets. code decides.
 > what if you only had to exercise judgement when you encountered something genuinely new?
 
@@ -22,11 +22,11 @@ imagine reviewing a change without knowing whether it came from your most truste
 ### 5. every decision has one owner
 > what if changing your mind required changing exactly one thing?
 
-every independent representation of a decision creates an obligation to maintain agreement. we frequently delegate that obligation to people's memories, code reviews, documentation and increasingly, agents. remove the obligation wherever possible.<br><br>give each decision one authoritative definition. derive alternative representations from it. generate copies where sharing an implementation is impractical. explanations should come from the same rules that produce the behaviour.<br><br>**revisit if** coordination becomes more expensive than deliberate divergence.
+every independent representation of a decision creates an obligation to maintain agreement. we frequently delegate that obligation to people's memories, code reviews, documentation and increasingly, agents. remove the obligation wherever possible, once you've shown it costs something: two copies cost only when they drift, so show both locations and when they last disagreed.<br><br>give each decision one authoritative definition. derive alternative representations from it. generate copies where sharing an implementation is impractical. explanations should come from the same rules that produce the behaviour.<br><br>in a shared codebase, the owner may be another team. consolidating then means coordinating with them, and that cost belongs in the decision.<br><br>**revisit if** coordination becomes more expensive than deliberate divergence.
 ### 6. make failures improve the system
-> what if every mistake caught in code review was the last time a human had to catch it?
+> what if every recurring mistake caught in code review was the last time a human had to catch it?
 
-a failure reveals something about what the system currently permits. when something goes wrong, ask:<br>• could we eliminate the underlying condition?<br>• could we make the invalid state impossible to represent?<br>• could we detect the entire category of failure automatically?<br>• what would still require human judgement?<br><br>share responsibility for prevention. identifying a problem shouldn't automatically make somebody responsible for solving it.<br><br>**revisit if** prevention introduces disproportionate complexity or restricts legitimate behaviour.
+a failure reveals something about what the system currently permits. most failures happen once: fix them, record them and move on. build prevention the second time. when a failure recurs, ask:<br>• could we eliminate the underlying condition?<br>• could we make the invalid state impossible to represent?<br>• could we detect the entire category of failure automatically?<br>• what would still require human judgement?<br><br>share responsibility for prevention. identifying a problem shouldn't automatically make somebody responsible for solving it.<br><br>**revisit if** prevention introduces disproportionate complexity or restricts legitimate behaviour.
 ### 7. reduce the cost of the next change
 > what if every piece of work left the system easier to change?
 
@@ -39,10 +39,11 @@ every abstraction, dependency, configuration option, test and instruction create
 which responsibilities would you automate? which would you preserve? what would you want your most experienced engineers thinking about?<br><br>automate the establishment of facts. surface uncertainty, competing priorities and consequential decisions. preserve opportunities for mentorship and shared understanding. protect the capacity of the people improving the system, even when doing so temporarily reduces delivery.<br><br>**revisit if** reducing involvement erodes the understanding people need to exercise good judgement.
 ## putting it into practice
 ### the order of preference
-when you encounter a recurring demand on intelligence, work down this list.
+when you encounter a recurring demand on intelligence, start by describing what already exists, then work down this list.
 
 | | mechanism | question |
 |---|---|---|
+| 0 | **keep** | what already handles this, who owns it, and what evidence shows it isn't enough? |
 | 1 | **eliminate** | does this work need to exist? |
 | 2 | **constrain** | can we make the mistake impossible? |
 | 3 | **derive** | can we generate the answer from something we already know? |
@@ -51,9 +52,21 @@ when you encounter a recurring demand on intelligence, work down this list.
 | 6 | **instruct** | would additional context reliably resolve it? |
 | 7 | **exercise judgement** | what genuinely requires intelligence? |
 
-choose the strongest mechanism justified by its cost. remove the obligations it replaces.
+choose the strongest mechanism justified by its cost. often that's the one already in place. remove the obligations it replaces.
 ### the investment decision
-making something easier to delegate has a cost. so does continuing to work around it.<br><br>how frequently does this work occur? what would it cost to remove the difficulty? what new obligations would we introduce? whose work would become easier or harder?<br><br>ai reduces the cost of both removing problems and working around them. reconsider the economics of each.
+making something easier to delegate has a cost. so does continuing to work around it.<br><br>how frequently does this work occur? answer with a count from evidence, not an impression. what would it cost to remove the difficulty? what new obligations would we introduce? who owns what we'd change, and whose work would become easier or harder?<br><br>ai reduces the cost of both removing problems and working around them. reconsider the economics of each.
+### evidence before principles
+a principle applies only when its evidence is attached, observed rather than remembered.
+
+| when you see | show |
+|---|---|
+| two copies of a decision | both locations, and when they last disagreed |
+| a recurring failure | how many times it happened |
+| slow verification | the measured time from edit to verdict |
+| an instruction that keeps being broken | the instances where it was broken |
+| a failure that doesn't explain itself | the failure, quoted |
+
+without the evidence, report what you saw and leave the system alone.
 ### the test
 give the same task to somebody unfamiliar with the system. can they discover what matters, make the change and establish that it worked? can somebody else confidently review the outcome?<br><br>how much assistance, judgement and attention did the entire process consume? repeat the exercise after your investment.
 
