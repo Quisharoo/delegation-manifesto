@@ -1,4 +1,6 @@
-# the delegation manifesto
+# delegation manifesto
+
+use intelligence to reduce the intelligence the next change requires.
 
 ## a thought experiment
 
