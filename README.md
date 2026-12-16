@@ -26,7 +26,7 @@ a change that takes five minutes to produce can take two hours to understand, re
 ## how to spend intelligence
 every time an agent completes a meaningful piece of work, it has learned something about the system in which it operates. it has discovered what was difficult to find, what was difficult to change, what was difficult to verify and what required unnecessary judgement.<br><br>we usually take the implementation and discard the experience.<br><br>what if we used that intelligence twice?<br><br>once to complete the work.<br>once to improve the conditions under which the work is performed.
 
-before closing your next substantial session, ask the agent:
+before closing your next substantial session, ask the agent what was hardest and whether it's worth fixing. if it needs prompting, these questions can help. answer the ones that matter, not all of them:
 > - what made this codebase unnecessarily difficult to understand or change?
 > - what made verifying your changes unnecessarily slow?
 > - what did you have to discover that should have been immediately obvious?
@@ -35,7 +35,7 @@ before closing your next substantial session, ask the agent:
 > - which skills, prompts or instructions could better software design make redundant?
 > - what would you change today to make this task significantly easier for your successor?
 >
-> ground every answer in evidence you observed in this session, not remembered. for anything you'd change, say what already handles it, how often the problem occurs and who would bear the cost of changing it. distinguish inherent complexity from accidental complexity. recommend the smallest worthwhile interventions, including their ongoing cost. nothing warranting change is a common and useful answer.
+> ground every answer in evidence you observed in this session, not remembered. for anything you'd change, say what already handles it, how often the problem occurs and who would bear the cost of changing it. distinguish inherent complexity from accidental complexity. recommend the smallest worthwhile interventions, including their ongoing cost. concluding that nothing warrants change is a legitimate answer. say why.
 
 ask the same questions of the people who reviewed the work. then use that intelligence to investigate and implement the improvements worth making.
 ## the thesis
@@ -43,7 +43,7 @@ some work inherently requires intelligence. understanding a customer, interpreti
 
 **use intelligence to reduce the intelligence the next change requires.**
 ## the principles of delegation
-these are the principles i would apply during those six months. none of them depend on autonomous software engineering becoming a reality.<br><br>they are for recurring work, not single incidents. before applying any of them, establish what already handles the problem, how often it occurs and who owns it. if you can't put a number on how often, describe what you found and stop there. most of the time, the right answer is to leave the system alone.
+these are the principles i would apply during those six months. none of them depend on autonomous software engineering becoming a reality.<br><br>they are for recurring work, not single incidents. before applying any of them, establish what already handles the problem, how often it occurs and who owns it. the evidence required scales with the cost of the change and the obligations it adds. a cheap, reversible fix to something you own needs only one observed occurrence. for anything larger, if you can't put a number on how often, describe what you found and stop there. leaving the system alone is often right. say why when you do.
 ### 1. judgement interprets. code decides.
 > what if you only had to exercise judgement when you encountered something genuinely new?
 
@@ -80,7 +80,7 @@ every abstraction, dependency, configuration option, test and instruction create
 which responsibilities would you automate? which would you preserve? what would you want your most experienced engineers thinking about?<br><br>automate the establishment of facts. surface uncertainty, competing priorities and consequential decisions. preserve opportunities for mentorship and shared understanding. protect the capacity of the people improving the system, even when doing so temporarily reduces delivery.<br><br>**revisit if** reducing involvement erodes the understanding people need to exercise good judgement.
 ## putting it into practice
 ### the order of preference
-when you encounter a recurring demand on intelligence, start by describing what already exists, then work down this list.
+when you encounter a recurring demand on intelligence, these are the questions worth asking, roughly from the strongest mechanism to the weakest. start by describing what already exists.
 
 | | mechanism | question |
 |---|---|---|
@@ -97,7 +97,7 @@ choose the strongest mechanism justified by its cost. often that's the one alrea
 ### the investment decision
 making something easier to delegate has a cost. so does continuing to work around it.<br><br>how frequently does this work occur? answer with a count from evidence, not an impression. what would it cost to remove the difficulty? what new obligations would we introduce? who owns what we'd change, and whose work would become easier or harder?<br><br>ai reduces the cost of both removing problems and working around them. reconsider the economics of each.
 ### evidence before principles
-a principle applies only when its evidence is attached, observed rather than remembered. two copies of a decision: both locations, and when they last disagreed. a recurring failure: how many times it happened. slow verification: the measured time from edit to verdict. an instruction that keeps being broken: the instances. a failure that doesn't explain itself: the failure, quoted.<br><br>without the evidence, report what you saw and leave the system alone.
+a principle applies only when its evidence is attached, observed rather than remembered. two copies of a decision: both locations, and when they last disagreed. a recurring failure: how many times it happened. slow verification: the measured time from edit to verdict. an instruction that keeps being broken: the instances. a failure that doesn't explain itself: the failure, quoted.<br><br>without the evidence, report what you saw. for anything beyond a cheap, reversible fix, leave the system alone and say why.
 ### the test
 give the same task to somebody unfamiliar with the system. can they discover what matters, make the change and establish that it worked? can somebody else confidently review the outcome?<br><br>how much assistance, judgement and attention did the entire process consume? repeat the exercise after your investment.
 
@@ -115,5 +115,6 @@ copy [the delegation folder](.agents/skills/delegation) into `.agents/skills/` i
 <!-- After editing the principles, run python3 scripts/sync_principles.py and commit the generated reference. Verify with --check. -->
 ## changes
 - 2026-12: added **keep** as the first step, a frequency gate before the principles and an evidence table. principle 6 now waits for a failure to recur. applied to a codebase i don't own, the manifesto led an agent to propose two changes that weren't needed. existing checks and ownership already handled one; the other case had come up a handful of times. both times it matched a principle to the situation without asking what already existed or how often it happened. the skill now gives the agent ownership of the outcome, including permission to set the manifesto aside.
+- 2026-12: scaled the evidence bar to the cost of the change, so a cheap, reversible fix needs one observed occurrence. the order of preference and the reflection questions are now questions to ask, not a procedure. "leave the system alone" now needs a reason, like any other answer. an agent applying the manifesto followed the list step by step and shelved a five-line fix with no ongoing cost, because it couldn't put a number on how often the problem occurred.
 ## license
 [CC BY 4.0](LICENSE)

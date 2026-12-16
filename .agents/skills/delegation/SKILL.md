@@ -14,7 +14,7 @@ Choose the mode from the request. With no specific task, investigate. Investigat
 
 Read applicable project instructions. Locate the relevant entry point, decision owner and check. Use the project's own terminology and commands. Trace a concrete behaviour from request to observable result before recommending changes. Limit exploration to the task. State any missing context that affects confidence.
 
-Before any principle, answer three questions with evidence observed in this session: what already handles this, who owns it, and how often the problem occurs. Without a number for how often, report what you found and recommend nothing. A single failure or review comment is usually fixed once; propose prevention only when it recurs.
+Before any principle, answer three questions with evidence observed in this session: what already handles this, who owns it, and how often the problem occurs. Scale the evidence to the cost of the change: a cheap, reversible fix to something you own needs one observed occurrence. For anything larger, without a number for how often, report what you found and recommend nothing. A single failure or review comment is usually fixed once; propose prevention only when it recurs.
 
 Consider all nine principles. Follow the evidence where it matters, including each principle's reason to reconsider. Avoid a checklist of nine findings.
 
